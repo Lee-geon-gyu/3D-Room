@@ -11,7 +11,7 @@ export function WorldCursor({canvasRef,targetId}){
   const html=document.documentElement,ring=document.createElement('div');
   ring.className='world-cursor-ring';ring.setAttribute('aria-hidden','true');ring.hidden=true;ring.innerHTML=cursorSvg();document.body.append(ring);
   const halo=ring.querySelector('[data-cursor-glow]'),cores=ring.querySelectorAll('[data-cursor-core],[data-cursor-ink]'),paper=ring.querySelector('clipPath path');
-  const media=matchMedia('(any-hover: hover) and (any-pointer: fine)'),reduced=matchMedia('(prefers-reduced-motion: reduce)'),abort=new AbortController(),options={signal:abort.signal,passive:true},motion=new CursorMotion();
+  const media=matchMedia('(any-hover: hover) and (any-pointer: fine)'),abort=new AbortController(),options={signal:abort.signal,passive:true},motion=new CursorMotion();
   let visible=false,onCanvas=false,control=false,pressed=false,mode='',raf=0,last=0,painted=-1,x=0,y=0,drawX=NaN,drawY=NaN,lastTarget,lastCursorTarget='',lastPressed=false;
   let sampleTime=-Infinity,lookPointer=null,lookActive=false,releasedPointer=null,native=false,nativeFrame='',glow=-1,adaptive=false;
   let width=innerWidth,height=innerHeight,hotX=24,hotY=24;
@@ -59,14 +59,14 @@ export function WorldCursor({canvasRef,targetId}){
   };
   const tick=time=>{
    raf=0;if(!visible||lookPointer!==null||document.hidden)return;
-   if(!last||time-last>=40||reduced.matches){
-    const index=motion.step(last?(time-last)/1000:1/60,time/1000,mode,reduced.matches);last=time;
+   if(!last||time-last>=40){
+    const index=motion.step(last?(time-last)/1000:1/60,time/1000,mode);last=time;
     if(index!==painted){painted=index;const radius=cursorFrameShape(index).radius;cores.forEach(core=>core.setAttribute('r',String(radius)));halo.setAttribute('r',String(radius*2.2));if(!native)paintPosition();}
-    const pulse=neonPulse(time/1000,reduced.matches),level=Math.round(pulse*1000);
+    const pulse=neonPulse(time/1000),level=Math.round(pulse*1000);
     if(level!==glow){glow=level;halo.setAttribute('opacity',String(level/1000));}
     if(native){const frame=nativeCursorFrame(index,pulse);if(frame!==nativeFrame){nativeFrame=frame;html.style.setProperty('--world-native-cursor',frame);}}
    }
-   if(!reduced.matches)raf=requestAnimationFrame(tick);
+   raf=requestAnimationFrame(tick);
   };
   const schedule=()=>{if(visible&&lookPointer===null&&!raf)raf=requestAnimationFrame(tick);};
   const follow=event=>{
@@ -133,7 +133,7 @@ export function WorldCursor({canvasRef,targetId}){
   document.addEventListener('scroll',()=>{if(adaptive)queueMeasure();},{...options,capture:true});
   window.addEventListener('keydown',event=>{if(event.key==='Tab')hide();},options);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)hide();},options);
-  media.addEventListener('change',hide,options);reduced.addEventListener('change',()=>{last=0;refresh();},options);
+  media.addEventListener('change',hide,options);
   // Follow native dialog top layers only when their structure/open state changes.
   const observer=new MutationObserver(records=>{if(records.some(record=>record.type==='attributes'||[...record.addedNodes,...record.removedNodes].some(node=>node.nodeType===1&&(node.tagName==='DIALOG'||node.querySelector?.('dialog'))))){stack();if(visible)schedule();}});
   observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['open','data-motion']});

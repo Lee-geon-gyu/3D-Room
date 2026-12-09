@@ -1,0 +1,30 @@
+.music-credits{
+ width:min(560px,calc(100vw - 36px));max-width:none;max-height:calc(100dvh - 40px);inset:0;
+ margin:auto;padding:0;border:1px solid #c9af7870;border-radius:18px;
+ color:#f6f3e9;box-shadow:0 24px 85px #0009;
+ overflow:auto;overscroll-behavior:contain;
+ font:400 14px/1.65 var(--ui-font);text-shadow:none;animation:music-credits-enter 220ms ease-out both;
+}
+.music-credits-content{position:relative;padding:clamp(22px,5vw,35px)}
+.music-credits .music-credits-close{
+ position:absolute;inset:16px 16px auto auto;display:grid;place-items:center;
+ width:40px;height:40px;min-width:0;padding:0;border:1px solid #ffffff42;border-radius:50%;
+ background:#0f110f90;color:#fff;box-shadow:none;
+}
+.music-credits .music-credits-close:hover{background:#f5efdf;color:#181815}
+.music-credits-label{margin:0 44px 7px 0;color:#ddc594;letter-spacing:.14em;font-size:12px}
+.music-credits h2{margin:0 40px 12px 0;font:400 clamp(30px,7vw,49px)/1.1 Georgia,serif;letter-spacing:-.04em}
+.music-credits header p:last-child{margin:0 0 22px;max-width:350px;color:#ffffffa8;word-break:keep-all}
+.music-credits dl{margin:0}
+.music-credits dl>div{display:grid;grid-template-columns:minmax(88px,23%) minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid #ece4d326}
+.music-credits dl>div:last-child{padding-bottom:0}
+.music-credits dt{color:#ffffffa3;font-size:12px}
+.music-credits dd{margin:0;overflow-wrap:anywhere;word-break:keep-all}
+.music-credits small{display:block;color:#ffffff9c;padding-top:3px}
+.music-credits dd a{color:#e8ce9b;text-underline-offset:4px}
+.music-credits :is(a,button):focus-visible,.world-controls .music-volume-panel .music-credit-trigger:focus-visible{outline:2px solid #e9d7ad;outline-offset:3px}
+.world-controls .music-volume-panel .music-credit-trigger{
+ all:unset;box-sizing:border-box;display:inline-flex;align-items:center;min-height:31px;cursor:pointer;
+ color:#f0d5a2;text-decoration:underline;text-underline-offset:4px;
+}
+@keyframes music-credits-enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}

@@ -1,5 +1,77 @@
 # Prototype Instructions
 
+## Real arrival view and wall-sized screens, 2026-12-09
+
+Use exterior captures of the actual 3D building for the loader, with the
+gallery glazing, dark marble facade, storey lines, and cloud deck in view.
+Fill each exhibition pier with a fixed portrait screen and keep the project
+reader accessible from that screen. Use matching charcoal marble above and
+below the gallery, with recessed joints on the structural storey lines.
+
+## Marble facade, cloud arrival and exhibit labels, 2026-12-09
+
+Use continuous dark marble on the lower tower. The loader shows the pavilion
+above the dawn cloudscape and runs the same entrance animation in both motion
+settings. Recess the raised soil beds just inside the guards in the lobby and
+gallery. Use botanical photo textures for the flowers. Place each project's
+existing mark at the left of its plaque and its portfolio category at the right.
+
+## Interior window planter, 2026-12-09
+
+Fill the narrow interior strip between the lobby glazing and the stone guard
+with a raised soil bed and a sparse planting of ivory and mauve flowers. Carry
+the trough around the glazing corner. The exterior ledge stays clear.
+
+## Window parapets and finished tower, 2026-12-09
+
+The bronze-capped stone parapets keep visitors on the room side of the glass.
+Keep the walk and guide boundaries aligned to the parapets. Finish the top of
+the circular chandelier recess with a solid ceiling. The occupied building
+continues below the windows, with the lower facade fading into the cloud deck.
+
+## Close window views and BGM joins, 2026-12-09
+
+Keep the dawn panorama at the horizon. Project the nearby clouds onto a
+horizontal layer so looking straight down into the cloud deck preserves their
+shape. Drift both layers slowly. Keep the 96-second piano score and adjust only
+the articulation at the two section joins.
+
+## Gallery above the clouds, 2026-12-09
+
+Use the dawn cloud deck around the penthouse and the matching view for the
+farewell. The wall beside reception is clear of the PROJECTS / ABOUT / CONTACT
+inscription and its arrow.
+
+## Elevator arrival and portfolio showcase, 2026-12-09
+
+Start in front of the 100th-floor elevator, facing the reception counter. The
+gallery uses the portfolio remake's photos, marks, type and obsidian in the
+wall frames and their matching readers. Open Cloud Letters credits over the
+scene, with the sample attribution and links intact. The city advances cars
+along the street lanes and varies window light and rooftop beacons with the
+scene clock, including while the credits are open.
+
+## Gallery-only shortcuts and Cloud Letters arrangement, 2026-12-08
+
+The active gallery has one shortcut, Gallery, and no visible quest panel. The
+farewell starts once every exhibit has been viewed. Cloud Letters plays the
+96-second night arrangement from `tools/arrange_cloud_letters.py`. Keep the
+eight-note opening, and let the second section return through A7 to D with its
+quiet E pickup and room tails carrying into the next cycle.
+
+## 100th-floor city outlook, 2026-12-08
+
+The active gallery overlooks a modeled night city from its 100th-floor window
+corner. `galleryLayout.js` keeps movement at local floor zero and defines the
+elevation above the streets. The elevator and farewell use the same high-rise
+setting. The loader uses the original sunset gallery entrance image. Keep the
+corridor masonry flush with both rooms so the mitered wall-base diffuser stays
+visible at the jambs. The cove wash belongs to the wall surface. Bench diffusers
+wrap all four sides at the stone face. Center each planter by the olive trunk's
+base and seat it slightly below the textured soil. Retain real city geometry
+with photographic facade and roof materials, and use the same view in the
+farewell.
+
 ## Even eight-note opening, 2026-10-24 — latest audio request
 
 The owner heard nine pulses in the first six seconds. Remove the extra C#6 at

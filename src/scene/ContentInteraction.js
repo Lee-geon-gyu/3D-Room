@@ -24,7 +24,7 @@ export function createContentInteraction({camera,controller,entries,targets,call
   // Hover feedback and activation share exactly the same access checks.
   function availableEntry(id){
     if(!enabled||controller.paused||timeline.phase!=='idle')return null;
-    return entries.find(item=>item.id===id&&eligible(item))??null;
+    return entries.find(item=>item.id===id&&!item.linksOnly&&eligible(item))??null;
   }
   function begin(id=nearby){
     const entry=availableEntry(id);if(!entry)return false;
@@ -38,10 +38,12 @@ export function createContentInteraction({camera,controller,entries,targets,call
     if(entry.kind==='tablet')eye=point.clone().add(new THREE.Vector3(0,1.15,1.5).applyQuaternion(entry.root.getWorldQuaternion(new THREE.Quaternion())));
     else if(entry.kind==='card')eye=point.clone().add(new THREE.Vector3(.1,.88,1.35));
     else eye=origin.position.clone();
-    const look=new THREE.Matrix4().lookAt(eye,point,new THREE.Vector3(0,1,0));destination={position:eye,quaternion:entry.kind==='project'?origin.quaternion.clone():new THREE.Quaternion().setFromRotationMatrix(look)};
+    const movableProject=entry.kind==='project'&&!entry.fixedDisplay;
+    const look=new THREE.Matrix4().lookAt(eye,point,new THREE.Vector3(0,1,0));
+    destination={position:eye,quaternion:movableProject?origin.quaternion.clone():new THREE.Quaternion().setFromRotationMatrix(look)};
     entry.root.updateWorldMatrix(true,false);
     rest={position:entry.root.position.clone(),quaternion:entry.root.quaternion.clone(),scale:entry.root.scale.clone(),visible:entry.root.visible,matrix:entry.root.matrix.clone(),autoUpdate:entry.root.matrixAutoUpdate};
-    if(entry.kind==='project'){
+    if(movableProject){
       // Preserve the real world-space body while rotating it out of the skewed room.
       const world=entry.root.matrixWorld,x=new THREE.Vector3().setFromMatrixColumn(world,0),y=new THREE.Vector3().setFromMatrixColumn(world,1);
       const sx=x.length(),sy=y.length();x.normalize();y.normalize();
@@ -66,12 +68,12 @@ export function createContentInteraction({camera,controller,entries,targets,call
     const event=timeline.step(delta);
     if(event==='restored'){restore();return;}
     const p=timeline.progress,approach=ease(p),reveal=ease((p-.16)/.84);
-    if(active.kind!=='project'){
+    if(active.kind!=='project'||active.fixedDisplay){
       camera.position.lerpVectors(origin.position,destination.position,approach);camera.quaternion.slerpQuaternions(origin.quaternion,destination.quaternion,approach);
     }
     active.setPower?.(ease((p-.22)/.6));
     active.setCover?.(ease((p-.22)/.46));
-    if(['tablet','card','project'].includes(active.kind)){
+    if(!active.fixedDisplay&&['tablet','card','project'].includes(active.kind)){
       const project=active.kind==='project',lift=project?approach:active.setCover?ease(p/.68):reveal;
       const scale=active.root.parent.getWorldScale(new THREE.Vector3());
       const worldScale=Math.max(scale.x,scale.y,scale.z),width=(active.size?.width??.44)*(project?rest.rigid.sx:worldScale);
@@ -97,7 +99,7 @@ export function createContentInteraction({camera,controller,entries,targets,call
     // The same timeline drives the physical approach and the live reader.
     // Mount while still moving, then expand from the actual projected surface.
     const handoffStart=active.handoff??DETAIL_HANDOFF,handoff=p>=handoffStart;
-    active.root.visible=rest.visible&&p<(active.binding?handoffStart:Math.min(1,handoffStart+.18));
+    active.root.visible=rest.visible&&(active.fixedDisplay||p<(active.binding?handoffStart:Math.min(1,handoffStart+.18)));
     active.binding?.setReaderActive(handoff);
     const corners=projectPresentationSurface(active,camera);
     publish({id:active.id,kind:active.kind,phase:timeline.phase,progress:p,handoff:handoffStart,power:ease((p-.22)/.6),corners,aspect:rest.rigid?active.size.width*rest.rigid.sx/(active.size.height*rest.rigid.sy):undefined,binding:handoff?active.binding?.project(active.root,camera):undefined});

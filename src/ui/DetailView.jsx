@@ -3,7 +3,8 @@ import {X,ArrowLeft,ArrowRight,ArrowUpRight,UserRound,Layers,GraduationCap,Award
 import {readerMotion} from './contentMotion.js';
 import {tabletWakeState} from '../scene/tabletWake.js';
 import {createContactBinding} from './contactBinding.js';
-import {exhibitFrame,exhibitAspect,exhibitLogoCrops,exhibitReaderBounds} from '../exhibitFormat.js';
+import {exhibitFrame,exhibitAspect,exhibitReaderBounds} from '../exhibitFormat.js';
+import {galleryShowcase,showcaseStone} from '../galleryShowcase.js';
 
 const base=import.meta.env.BASE_URL;
 const url=path=>`${base}${path}`;
@@ -49,18 +50,19 @@ function Profile({profile}){
 }
 
 const Project=memo(function Project({project}){
- const crop=exhibitLogoCrops[project.id];
+ const artwork=galleryShowcase(project);
  return <>
   <article className="exhibit" aria-label={`${project.title} 작품 소개`}>
-   <figure className="exhibit-artwork"><img src={url(project.representativeImage)} alt={`${project.title} 디자인 목업`} /></figure>
-   <div className="exhibit-caption" tabIndex={0} role="region" aria-label="작업물 소개와 정보">
-    {crop
-     ?<svg className="exhibit-logo exhibit-logo--dive" viewBox={`${crop.x} ${crop.y} ${crop.width} ${crop.height}`} role="img" aria-label={project.title}><image href={url(project.logo)} width={crop.sourceWidth} height={crop.sourceHeight}/></svg>
-     :<img className="exhibit-logo" src={url(project.logo)} alt={project.title}/>}
-    <h3 className="exhibit-tagline">{project.tagline}</h3>
-    <p className="exhibit-description">{project.description}</p>
-    <dl className="exhibit-metadata">{project.metadata.map(item=><div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}</dl>
-    <div className="exhibit-links">{project.links.map(link=><a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer"><span>{link.label}</span><ArrowUpRight size={20} aria-hidden="true"/><span className="exhibit-sr-only"> (새 탭)</span></a>)}</div>
+   <figure className="exhibit-artwork" aria-hidden="true"><img src={url(artwork.photo)} alt="" style={{objectPosition:artwork.focus.map(value=>`${100*value}%`).join(' ')}}/></figure>
+   <div className="exhibit-hero">
+    <img className="exhibit-stone" src={url(showcaseStone)} alt=""/>
+    <img className="exhibit-logo" src={url(artwork.mark)} alt={project.title}/>
+    <h3 className="exhibit-tagline">{artwork.tagline}</h3>
+    <div className="exhibit-links">{project.links.map(link=><a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer"><span>{link.label==='Web'||link.label==='Process'?`${link.label} View`:link.label}</span><ArrowUpRight size={16} aria-hidden="true"/><span className="exhibit-sr-only"> (새 탭)</span></a>)}</div>
+   </div>
+   <div className="exhibit-caption">
+    <dl className="exhibit-metadata">{artwork.period?<div><dt>Period</dt><dd>{artwork.period}</dd></div>:null}{project.metadata.map(item=><div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}</dl>
+    <div className="exhibit-description"><h3>{project.tagline}</h3><p>{project.description}</p></div>
    </div>
   </article>
  </>;
@@ -126,7 +128,7 @@ export function Detail({id,content,onClose,onOpened,closing,connectMotion}){
  return <dialog ref={dialogRef} tabIndex={-1} style={!profile&&!contact?{'--exhibit-aspect':exhibitAspect}:undefined} className={`detail-dialog detail-dialog--tracked detail-dialog--${profile?'tablet':contact?'card':'artwork'}${closing?' is-closing':''}`} aria-labelledby="detail-title" onCancel={event=>{event.preventDefault();onClose();}} onClick={event=>{if(event.target===event.currentTarget)onClose();}}>
   <div className="detail-sheet" data-cursor-surface={contact?'':undefined}>
    <div className={profile?'tablet-display':'detail-display'} data-cursor-surface={!contact?'':undefined}>
-   <header className="detail-header"><div className={profile?'profile-heading':undefined}>{!profile&&!contact?<p className="exhibit-category">{project.category}<span>{project.categoryKorean}</span></p>:null}<h2 id="detail-title" className={!profile&&!contact?'exhibit-sr-only':undefined}>{title}</h2>{profile?<p className="profile-header-role">{content.profile.role}</p>:null}</div>
+   <header className="detail-header"><div className={profile?'profile-heading':undefined}>{!profile&&!contact?<p className="exhibit-category">{galleryShowcase(project).category}</p>:null}<h2 id="detail-title" className={!profile&&!contact?'exhibit-sr-only':undefined}>{title}</h2>{profile?<p className="profile-header-role">{content.profile.role}</p>:null}</div>
     {!profile&&!contact?<nav className="project-switcher" aria-label="작업물 선택"><button onClick={()=>selectProject(projectIndex-1)} disabled={projectIndex===0} aria-label="이전 작업물"><ArrowLeft size={17}/></button><span aria-live="polite">{String(projectIndex+1).padStart(2,'0')} / {String(content.projects.length).padStart(2,'0')}</span><button onClick={()=>selectProject(projectIndex+1)} disabled={projectIndex===content.projects.length-1} aria-label="다음 작업물"><ArrowRight size={17}/></button></nav>:null}
     <button className="close-button" onClick={onClose} aria-label="상세 내용 닫기"><X size={22}/></button>
    </header>

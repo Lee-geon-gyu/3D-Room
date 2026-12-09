@@ -1,36 +1,34 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {complete,newlyCompletedQuests} from '../src/state/session.js';
-import {allQuestsComplete,endingStage,endingTimings,reducedEndingTimings,endingAllowsMovement} from '../src/ui/endingSequence.js';
+import {complete} from '../src/state/session.js';
+import {allExhibitsViewed,endingStage,endingTimings,endingAllowsMovement} from '../src/ui/endingSequence.js';
 import {createFloweringCornices,floweringPaths,retireCorniceIvy} from '../src/scene/FloweringCornices.js';
 import {onHouseRoof} from '../src/scene/facadeFinish.js';
 import {readFileSync} from 'node:fs';
 import {deskFaces} from '../src/scene/DeskObjects.js';
 import {facadeFront,space} from '../src/navigation/layout.js';
 
-test('Ending requires profile, contact and every actual project; restart permits a fresh completion',()=>{
+test('The ending requires every actual exhibit, and resetting permits a fresh completion',()=>{
  const projects=[{id:'one'},{id:'two'},{id:'three'}];let viewed=new Set();
- for(const id of ['profile','contact','one','two']){viewed=complete(viewed,id,projects);assert.equal(allQuestsComplete(viewed,projects),false);}
- const final=complete(viewed,'three',projects);assert.equal(allQuestsComplete(final,projects),true);
- assert.deepEqual(newlyCompletedQuests(viewed,final,projects),['portfolio']);
- assert.deepEqual(newlyCompletedQuests(final,complete(final,'three',projects),projects),[]);
- assert.equal(allQuestsComplete(final,[...projects,{id:'four'}]),false);
- assert.equal(allQuestsComplete(new Set(['profile','contact']),[]),false);
- viewed=new Set();assert.equal(allQuestsComplete(viewed,projects),false);
- for(const id of ['profile','contact','one','two','three'])viewed=complete(viewed,id,projects);
- assert.equal(allQuestsComplete(viewed,projects),true);
-});
-test('Clear permits movement until the first paragraph; paragraphs leave separately before restart, also with reduced motion',()=>{
- for(const reduced of [false,true]){
-  const t=reduced?reducedEndingTimings:endingTimings;
-  assert.equal(endingStage(0,reduced),'clear');assert.equal(endingStage(t.depart,reduced),'depart');
-  assert.equal(endingStage(t.first,reduced),'first');assert.equal(endingStage(t.firstOut,reduced),'firstOut');
-  assert.equal(endingStage(t.gap,reduced),'gap');assert.equal(endingStage(t.second,reduced),'second');
-  assert.equal(endingStage(t.complete-1,reduced),'secondOut');assert.equal(endingStage(t.complete,reduced),'complete');
-  assert.equal(endingAllowsMovement(endingStage(t.first-1,reduced)),true);
-  for(const time of [t.first,t.firstOut,t.gap,t.second,t.secondOut,t.complete])assert.equal(endingAllowsMovement(endingStage(time,reduced)),false);
+ for(const id of ['one','two']){
+  viewed=complete(viewed,id,projects);
+  assert.equal(allExhibitsViewed(viewed,projects),false);
  }
+ viewed=complete(viewed,'three',projects);
+ assert.equal(allExhibitsViewed(viewed,projects),true);
+ assert.equal(allExhibitsViewed(viewed,[...projects,{id:'four'}]),false);
+ assert.equal(allExhibitsViewed(viewed,[]),false);
+ const reset=new Set();
+ assert.equal(allExhibitsViewed(reset,projects),false);
+ assert.equal(allExhibitsViewed(complete(reset,'portfolio',projects),projects),true);
+});
+test('Clear permits movement until the first paragraph and both paragraphs precede restart',()=>{
+ assert.equal(endingStage(0),'clear');
+ for(const [stage,time] of Object.entries(endingTimings))assert.equal(endingStage(time),stage);
+ assert.equal(endingStage(endingTimings.complete-1),'secondOut');
+ assert.equal(endingAllowsMovement(endingStage(endingTimings.first-1)),true);
+ for(const stage of ['first','firstOut','gap','second','secondOut','complete'])assert.equal(endingAllowsMovement(stage),false);
 });
 test('Copings at the SAME roof height stay black outside the house footprint',()=>{
  assert.equal(onHouseRoof(-2,space.upperCeiling+.15,1),true);

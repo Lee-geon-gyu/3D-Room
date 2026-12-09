@@ -11,9 +11,9 @@ const getMobileLayout=()=>window.matchMedia(mobileLayoutQuery).matches;
 const getServerMobileLayout=()=>false;
 
 const quests=[
-  ['profile','프로필 살펴보기','로비 리셉션 왼쪽 태블릿',1],
+  ['profile','프로필 살펴보기','바로가기 메뉴',1],
   ['portfolio','작업물 감상하기','갤러리의 액자 전시',0],
-  ['contact','연락처 확인하기','로비 리셉션 오른쪽 노트',1],
+  ['contact','연락처 확인하기','바로가기 메뉴',1],
 ];
 
 export function QuestPanel({totals,projectCount,scanIds,active,onScanEnd}) {

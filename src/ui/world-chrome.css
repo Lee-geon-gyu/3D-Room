@@ -19,7 +19,7 @@
 :root{--ui-font:AtelierSans,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;--ui-copy:var(--ui-font);--ui-white:#fff;--ui-black:#111;--ui-border:#ffffff70;--ui-surface:#111111b8;--blue:#fff;font-family:var(--ui-font)}
 .portfolio-world button{border-radius:50%;font-family:var(--ui-font);font-weight:400}
 .world-controls button,.world-controls .restart-button,.world-controls .music-button,.space-navigation .space-button,
-.controls-toggle,.wayfinding-toggle,.touch-navigation button,.touch-actions button,.interaction-prompt,.water-instructions button,.exhibition-pages button{
+.controls-toggle,.touch-navigation button,.touch-actions button,.interaction-prompt,.water-instructions button,.exhibition-pages button{
  position:relative;display:flex;align-items:center;justify-content:center;flex-shrink:0;
  width:48px;height:48px;min-width:0;min-height:0;padding:0;gap:0;aspect-ratio:1;
  border:1px solid var(--ui-border);border-radius:50%;background:var(--ui-surface);color:#fff;
@@ -79,7 +79,9 @@
 .quest-row.is-scanning::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;transform:none;background:linear-gradient(90deg,transparent 5%,#ffffff0a 32%,#ffffff59 50%,#ffffffe0 54%,#ffffff26 61%,transparent 95%) -100% 0/46% 100% no-repeat;animation:quest-scan 1s cubic-bezier(.2,.6,.3,1) both}
 @keyframes quest-scan{0%{background-position:-100% 0;opacity:0}15%,80%{opacity:1}100%{background-position:200% 0;opacity:0}}
 @keyframes quest-mark-pop{from{transform:scale(.85)}to{transform:scale(1)}}
-.controls-dialog{font-family:var(--ui-copy);color:#fff;background:#111111f5;border-color:#ffffff50;box-shadow:0 12px 40px #0004;backdrop-filter:none;scrollbar-color:#ffffff70 transparent}
+.controls-dialog,.music-credits{background:#111111f5;backdrop-filter:none}
+.controls-dialog::backdrop,.music-credits::backdrop{background:#060c123d}
+.controls-dialog{font-family:var(--ui-copy);color:#fff;border-color:#ffffff50;box-shadow:0 12px 40px #0004;scrollbar-color:#ffffff70 transparent}
 .controls-heading p{color:#ffffff99;font-family:var(--ui-font)}.controls-heading h2{color:#fff;font:400 20px/28px var(--ui-font);letter-spacing:.04em}
 .controls-heading,.controls-tip{border-color:#ffffff24}.controls-tip,.controls-description strong{color:#fff}.controls-description span,.controls-or{color:#ffffffb3}
 .controls-close,.close-button{display:grid;place-items:center;flex-shrink:0;width:36px;height:36px;padding:0;border:1px solid #ffffff70;border-radius:50%;background:transparent;color:#fff;box-shadow:none}
@@ -116,16 +118,8 @@ button:focus-visible,a:focus-visible,canvas:focus-visible{outline-color:#fff;out
  .quest-row{min-height:43px;padding:3px 0}
  .touch-navigation,.touch-actions{bottom:calc(104px + env(safe-area-inset-bottom))}.scene-actions{bottom:calc(188px + env(safe-area-inset-bottom))}.interaction-prompt{width:40px;height:40px}.water-instructions{bottom:calc(220px + env(safe-area-inset-bottom));max-width:360px}
 }
-@media(prefers-reduced-motion:reduce){.portfolio-world button,.quest-glyph,.quest-check,.quest-fold{transition:none}.quest-row.is-scanning::after,.quest-row.is-scanning .quest-mark{animation-duration:.01s}}
 .mobile-shortcuts{display:none}
-.portfolio-world .wayfinding-toggle{position:fixed;top:108px;left:28px;width:44px;height:44px;z-index:34;background:#111d;color:#fff}
-.wayfinding-toggle svg{width:19px;height:19px;stroke-width:1.45}
-.wayfinding-toggle[aria-pressed=false]{border-color:#ffffff55;color:#fff9}
-.wayfinding-toggle:hover{background:#222;color:#fff;border-color:#fff}
-.wayfinding-toggle:active{transform:scale(.94)}
-.is-presenting .wayfinding-toggle{opacity:0;pointer-events:none}
 @media(width <= 768px){
- .portfolio-world .wayfinding-toggle{top:calc(158px + env(safe-area-inset-top));left:calc(22px + env(safe-area-inset-left));width:40px;height:40px}
  .world-controls .space-navigation{display:none}
  .mobile-shortcuts{display:block;position:fixed;top:calc(88px + env(safe-area-inset-top));left:calc(22px + env(safe-area-inset-left));z-index:35}
  .shortcuts-toggle{display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid var(--ui-border);background:var(--ui-surface);color:#fff;box-shadow:inset 0 1px 0 #ffffff16,0 3px 12px #0002}
@@ -154,13 +148,12 @@ button:focus-visible,a:focus-visible,canvas:focus-visible{outline-color:#fff;out
  .water-instructions>span{display:none}
 }
 
-/* One shared tool group: former three destination positions on desktop, the
-   same labelled stack at the upper left on phones and tablets. */
+/* Keep the navigation tools together on desktop and mobile. */
 .world-tools{position:fixed;right:34px;bottom:40px;z-index:35;display:flex;align-items:center;gap:32px}
 .world-tools .controls-menu,.world-tools .mobile-shortcuts{display:block;position:relative;inset:auto;z-index:auto}
-.portfolio-world .world-tools .controls-toggle,.portfolio-world .world-tools .shortcuts-toggle,.portfolio-world .world-tools .wayfinding-toggle{position:relative;inset:auto;display:flex;align-items:center;justify-content:center;width:48px;height:48px;min-width:0;padding:0;border:1px solid var(--ui-border);border-radius:50%;background:var(--ui-surface);color:#fff;box-shadow:inset 0 1px 0 #ffffff16,0 3px 12px #0002}
+.portfolio-world .world-tools .controls-toggle,.portfolio-world .world-tools .shortcuts-toggle{position:relative;inset:auto;display:flex;align-items:center;justify-content:center;width:48px;height:48px;min-width:0;padding:0;border:1px solid var(--ui-border);border-radius:50%;background:var(--ui-surface);color:#fff;box-shadow:inset 0 1px 0 #ffffff16,0 3px 12px #0002}
 .world-tools .controls-toggle>.control-caption,.world-tools .shortcuts-toggle>.control-caption{display:block}
-.portfolio-world .world-tools .wayfinding-toggle[aria-pressed=true],.portfolio-world .world-tools .controls-toggle[aria-expanded=true],.portfolio-world .world-tools .shortcuts-toggle[aria-expanded=true],.portfolio-world .world-tools .shortcuts-toggle.is-running{background:#fff;color:#111;border-color:#fff}
+.portfolio-world .world-tools .controls-toggle[aria-expanded=true],.portfolio-world .world-tools .shortcuts-toggle[aria-expanded=true],.portfolio-world .world-tools .shortcuts-toggle.is-running{background:#fff;color:#111;border-color:#fff}
 .world-tools .shortcuts-list{position:absolute;inset:auto 0 calc(100% + 30px) auto;display:grid;gap:4px;width:212px;padding:8px;border:1px solid #ffffff50;border-radius:16px;background:#111f;box-shadow:0 10px 32px #0005}
 .portfolio-world .world-tools .shortcuts-list button{display:flex;align-items:center;gap:14px;min-height:44px;padding:8px 12px;border:0;border-radius:9px;background:transparent;color:#fff;font-size:14px;text-align:left}
 .world-tools .shortcuts-list button:hover,.world-tools .shortcuts-list button[aria-pressed=true]{background:#ffffff20}.world-tools .shortcuts-list svg{flex-shrink:0}
@@ -168,6 +161,6 @@ button:focus-visible,a:focus-visible,canvas:focus-visible{outline-color:#fff;out
 @media(width > 768px){.world-tools .controls-dialog{inset:auto 34px 120px auto;max-height:calc(100dvh - 144px)}}
 @media(width <= 768px){
  .world-tools{top:calc(18px + env(safe-area-inset-top));left:calc(22px + env(safe-area-inset-left));right:auto;bottom:auto;flex-direction:column;gap:30px}
- .portfolio-world .world-tools .controls-toggle,.portfolio-world .world-tools .shortcuts-toggle,.portfolio-world .world-tools .wayfinding-toggle{width:40px;height:40px}
+ .portfolio-world .world-tools .controls-toggle,.portfolio-world .world-tools .shortcuts-toggle{width:40px;height:40px}
  .world-tools .shortcuts-list{inset:0 auto auto 50px}
 }

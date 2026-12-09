@@ -7,7 +7,7 @@ const bindings=[
   {id:'crouch',keys:['C'],title:'앉기',description:'한 번 누르면 앉고, 다시 누르면 일어나요'},
   {id:'jump',keys:['Space'],title:'점프',description:'이동 중에도 가볍게 뛰어오를 수 있어요'},
   {id:'look',title:'시점 돌리기',description:'마우스를 누른 채 드래그하세요'},
-  {id:'interact',keys:['E'],title:'상호작용',description:'태블릿·액자·연락처 노트를 살펴보거나 벤치에 앉아요'},
+  {id:'interact',keys:['E'],title:'벤치에 앉기',description:'벤치에 가까이 가서 눌러요'},
   {id:'seat',keys:['E','Space'],title:'벤치에서 일어나기',description:'이동키로도 일어날 수 있어요'},
   {id:'close',keys:['Esc'],title:'닫기 / 취소',description:'상세 화면과 가이드를 닫아요'},
 ];
@@ -27,7 +27,7 @@ function GuideDialog({onClose}) {
         {id==='interact'?<><span className="controls-or">/</span><Mouse size={18}/></>:null}
       </div><div className="controls-description"><strong>{title}</strong><span>{description}</span></div>
     </li>)}</ul>
-    <footer className="controls-tip"><Navigation size={16}/><p>목적지를 누르면 자동으로 달려가요.<br/>휴대폰에서는 달리는 사람 버튼과 이동 패드를 사용하세요.</p></footer>
+    <footer className="controls-tip"><Navigation size={16}/><p>작품에 가까이 가면 오른쪽 탁자의 태블릿이 켜져요.<br/>휴대폰에서는 달리는 사람 버튼과 이동 패드를 사용하세요.</p></footer>
   </dialog>;
 }
 

@@ -207,12 +207,15 @@ def original_piano_effects(stem, room=True):
 
 def right_hand_detail_boost(samples, decoder_root=None):
     """Apply exact note deltas, subtracting an old pitch before replacing it."""
-    bank = upper_piano_bank(samples, decoder_root)
-    stem = np.zeros((COUNT, 2), dtype=np.float64)
     events = right_hand_detail_events()
     # A changed main pitch must also replace the note in the frozen recording.
     events += [event for event in strong_melody_events()
                if event['midi'] != event['originalMidi']]
+    return render_piano_deltas(events, upper_piano_bank(samples, decoder_root)), events
+
+
+def render_piano_deltas(events, bank):
+    stem = np.zeros((COUNT, 2), dtype=np.float64)
     for event in events:
         length = event['length']
         t = np.arange(round(length * RATE)) / RATE
@@ -232,7 +235,7 @@ def right_hand_detail_boost(samples, decoder_root=None):
             tone[:, 0] *= np.sqrt((1 - event['pan']) / 2)
             tone[:, 1] *= np.sqrt((1 + event['pan']) / 2)
             wrap_add(stem, tone, event['start'])
-    return original_piano_effects(stem), events
+    return original_piano_effects(stem)
 
 
 def raise_piano_follow_through(piano, samples, decoder_root=None):
@@ -302,8 +305,7 @@ def left_hand_events():
     return events
 
 
-def left_hand_piano(samples, decoder_root=None, target_attack_rms=None, peak_limit=None):
-    """Mellow sampled bass keys, natural decay and a restrained hammer attack."""
+def lower_piano_bank(samples, decoder_root=None):
     if decoder_root:
         sys.path.insert(0, str(decoder_root))
     import miniaudio
@@ -319,6 +321,12 @@ def left_hand_piano(samples, decoder_root=None, target_attack_rms=None, peak_lim
         audible = np.flatnonzero(np.max(np.abs(source), axis=1) > .0005)
         first = max(0, int(audible[0]) - round(.002 * RATE)) if len(audible) else 0
         bank[midi] = source[first:]
+    return bank
+
+
+def left_hand_piano(samples, decoder_root=None, target_attack_rms=None, peak_limit=None):
+    """Mellow sampled bass keys, natural decay and a restrained hammer attack."""
+    bank = lower_piano_bank(samples, decoder_root)
     stem = np.zeros((COUNT, 2), dtype=np.float64)
     events = left_hand_events()
     for event in events:

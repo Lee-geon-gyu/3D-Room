@@ -47,6 +47,32 @@ test('The handoff starts on the prop and finishes at the exact desktop or phone 
  }
 });
 
+test('A wall screen stays fixed and illuminated throughout the reader handoff',()=>{
+ const previous=globalThis.window;
+ globalThis.window=new EventTarget();
+ const abort=new AbortController();
+ try{
+  const root=new THREE.Group(),scene=new THREE.Group();scene.add(root);
+  const screen=new THREE.Mesh(new THREE.PlaneGeometry(3.93,6.16),new THREE.MeshBasicMaterial());
+  screen.userData.contentId='display';root.position.set(0,3.18,0);root.add(screen);
+  const camera=new THREE.PerspectiveCamera(61,1.7,.06,150);camera.position.set(.32,1.53,2.35);
+  camera.lookAt(.5,2.1,0);scene.updateMatrixWorld(true);camera.updateMatrixWorld(true);
+  const origin=camera.quaternion.clone(),world=root.matrixWorld.clone(),position=camera.position.clone();
+  const controller={position:{y:0},verticalOffset:0,paused:false,setPaused(value){this.paused=value;}};
+  const entry={id:'display',kind:'project',fixedDisplay:true,root,floor:0,size:{width:3.93,height:6.16},focus:new THREE.Vector3(0,-1.35,0)};
+  const events=[];
+  const interaction=createContentInteraction({camera,controller,entries:[entry],targets:[screen],signal:abort.signal,
+   callbacks:{onReveal:id=>events.push(id),onOpen:id=>events.push(id)}});
+  assert.ok(interaction.begin('display'));
+  interaction.step(.93);interaction.step(.75);
+  assert.equal(interaction.phase,'reading');assert.deepEqual(events,['display','display']);
+  assert.ok(root.visible&&root.matrixAutoUpdate&&root.matrixWorld.equals(world)&&camera.position.equals(position));
+  interaction.close();interaction.step(1);
+  assert.ok(root.visible&&root.matrixWorld.equals(world)&&camera.quaternion.equals(origin));
+  screen.geometry.dispose();screen.material.dispose();
+ }finally{abort.abort();globalThis.window=previous;}
+});
+
 test('Projected tablet and wall corners retain the actual shared affine world transform',()=>{
  const parent=new THREE.Group();parent.matrixAutoUpdate=false;
  parent.matrix.set(1.12,0,.0504,0,0,1.12,0,0,0,0,1.06,0,0,0,0,1);

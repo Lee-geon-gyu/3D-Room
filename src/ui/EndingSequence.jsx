@@ -1,11 +1,10 @@
 import {useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {ArrowUpRight,Phone,Mail} from 'lucide-react';
-import {endingTimings,reducedEndingTimings,endingStage,endingAllowsMovement,endingWriting} from './endingSequence.js';
+import {endingTimings,endingStage,endingAllowsMovement,endingWriting} from './endingSequence.js';
 import {LoungeLandscape} from './LoungeLandscape.jsx';
 
 export function EndingSequence({contact,onRestart,onStageChange,worldCanvasRef}){
  const dialogRef=useRef(null),restartRef=useRef(null);
- const [reduced]=useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches);
  const [stage,setStage]=useState('clear');
  const locked=!endingAllowsMovement(stage);
  useLayoutEffect(()=>{
@@ -20,14 +19,13 @@ export function EndingSequence({contact,onRestart,onStageChange,worldCanvasRef})
   document.fonts?.load('400 128px Allura','Clear').catch(()=>{});
   document.fonts?.load('800 32px "Nanum Myeongjo"').catch(()=>{});
   document.fonts?.load('italic 500 32px "Cormorant Garamond"').catch(()=>{});
-  const timings=reduced?reducedEndingTimings:endingTimings;
-  const timers=Object.values(timings).map(delay=>setTimeout(()=>setStage(endingStage(delay,reduced)),delay));
+  const timers=Object.values(endingTimings).map(delay=>setTimeout(()=>setStage(endingStage(delay)),delay));
   return()=>timers.forEach(clearTimeout);
- },[reduced]);
+ },[]);
  useEffect(()=>{if(stage==='complete')restartRef.current?.focus({preventScroll:true});},[stage]);
  const paragraph=stage==='first'||stage==='firstOut'?0:['second','secondOut','complete'].includes(stage)?1:null;
  const lifting=stage==='secondOut'||stage==='complete';
- return <><div className={`ending-landscape ending-backdrop${stage!=='clear'?' is-visible':''}`} data-stage={stage} aria-hidden="true"><LoungeLandscape/><div className="ending-contact-shade"/></div><dialog ref={dialogRef} className={`ending-sequence${locked?' is-locked':''}${reduced?' is-reduced':''}`} data-stage={stage} aria-modal={locked} aria-labelledby="ending-title" tabIndex={locked?-1:undefined} onCancel={event=>event.preventDefault()} onKeyDown={event=>{if(locked&&event.key==='Tab'&&stage!=='complete')event.preventDefault();}}>
+ return <><div className={`ending-landscape ending-backdrop${stage!=='clear'?' is-visible':''}`} data-stage={stage} aria-hidden="true"><LoungeLandscape/><div className="ending-contact-shade"/></div><dialog ref={dialogRef} className={`ending-sequence${locked?' is-locked':''}`} data-stage={stage} aria-modal={locked} aria-labelledby="ending-title" tabIndex={locked?-1:undefined} onCancel={event=>event.preventDefault()} onKeyDown={event=>{if(locked&&event.key==='Tab'&&stage!=='complete')event.preventDefault();}}>
   <div className="ending-veil"/>
   <h1 id="ending-title" className="sr-only">{locked?'마지막 인사':'CLEAR — 모든 둘러보기를 마쳤어요.'}</h1>
   <div className="ending-clear" aria-hidden={stage!=='clear'}>

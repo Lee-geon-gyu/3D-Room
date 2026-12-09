@@ -2,8 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { Music2, Volume2, VolumeX } from 'lucide-react';
 import {readSoundVolume,saveSoundVolume} from './soundPreferences.js';
 import {createMusicFilter} from './musicFilter.js';
+import {MusicCredits} from './MusicCredits.jsx';
 
-export function AmbientMusic({submerged=false}){
+export function AmbientMusic({submerged=false,creditsOpen,onCreditsChange}){
   const audioRef=useRef(null),wantedRef=useRef(true),rootRef=useRef(null),settingsRef=useRef(null);
   const [volume,setVolume]=useState(()=>readSoundVolume('music')),[actions,setActions]=useState(()=>readSoundVolume('actions')),[volumeOpen,setVolumeOpen]=useState(false);
   const volumeRef=useRef(volume),graphRef=useRef(null),submergedRef=useRef(submerged);
@@ -12,7 +13,7 @@ export function AmbientMusic({submerged=false}){
     const audio=audioRef.current;
     if(!wantedRef.current||document.hidden||!audio.paused)return Promise.resolve();
     graphRef.current?.resume();
-    if(!audio.src)audio.src=`${import.meta.env.BASE_URL}assets/audio/cloud-letters-dream-piano-loop.wav?v=15`;
+    if(!audio.src)audio.src=`${import.meta.env.BASE_URL}assets/audio/cloud-letters-night-arrangement.wav?v=2`;
     audio.volume=graphRef.current?1:volumeRef.current/100;
     return audio.play().catch(error=>{if(error.name!=='NotAllowedError'&&error.name!=='AbortError'&&wantedRef.current)setFailed(true);});
   };
@@ -33,12 +34,12 @@ export function AmbientMusic({submerged=false}){
   useEffect(()=>{submergedRef.current=submerged;graphRef.current?.setSubmerged(submerged);},[submerged]);
   useEffect(()=>{saveSoundVolume('music',volume);},[volume]);
   useEffect(()=>{
-    if(!volumeOpen)return;
+    if(!volumeOpen||creditsOpen)return;
     const abort=new AbortController(),options={signal:abort.signal};
     window.addEventListener('pointerdown',event=>{if(!rootRef.current?.contains(event.target))setVolumeOpen(false);},options);
     window.addEventListener('keydown',event=>{if(event.key==='Escape'){setVolumeOpen(false);settingsRef.current?.focus();}},options);
     return()=>abort.abort();
-  },[volumeOpen]);
+  },[volumeOpen,creditsOpen]);
   const changeVolume=event=>{
     const next=Number(event.target.value);volumeRef.current=next;setVolume(next);
     if(graphRef.current)graphRef.current.setVolume(next/100);else if(audioRef.current)audioRef.current.volume=next/100;
@@ -59,7 +60,8 @@ export function AmbientMusic({submerged=false}){
       <div className="music-volume-heading music-volume-heading--actions"><label htmlFor="action-volume">발걸음·동작</label><output htmlFor="action-volume">{actions}%</output></div>
       <input id="action-volume" type="range" min="0" max="100" step="1" value={actions} aria-valuetext={`${actions}%`} onChange={changeActions}/>
       <p className="music-volume-hint">걷기 · 달리기 · 점프 · 앉기</p>
-      <p className="music-volume-hint"><a href={`${import.meta.env.BASE_URL}assets/audio/credits.html`} target="_blank" rel="noopener noreferrer" style={{color:'inherit'}}>음원 크레딧</a></p>
+      <p className="music-volume-hint"><button type="button" className="music-credit-trigger" aria-haspopup="dialog" onClick={()=>onCreditsChange(true)}>음원 크레딧</button></p>
     </div>:null}
+    {creditsOpen?<MusicCredits onClose={()=>onCreditsChange(false)}/>:null}
   </div>;
 }

@@ -63,7 +63,47 @@ test('Revoiced original accompaniment is active, unclipped and continuous while 
  assert.ok(Math.sqrt(head/44100)>.015&&Math.sqrt(tail/44100)>.015,'no master fade at the seam');
  for(let c=0;c<2;c++)assert.ok(Math.abs(read(0,c)-read(frames-1,c))<.005,'no click at wrap');
  assert.ok(Math.sqrt(difference/(frames*2))>.01,'the original pad has actually been revoiced');
- assert.match(readFileSync(new URL('../src/audio/AmbientMusic.jsx',import.meta.url),'utf8'),/assets\/audio\/cloud-letters-dream-piano-loop\.wav/);
+});
+
+test('The active 96-second arrangement plays the opening, new response, and resolving pickup',()=>{
+ const wav=readFileSync(new URL('../public/assets/audio/cloud-letters-night-arrangement.wav',import.meta.url));
+ const player=readFileSync(new URL('../src/audio/AmbientMusic.jsx',import.meta.url),'utf8');
+ assert.match(player,/assets\/audio\/cloud-letters-night-arrangement\.wav/);
+ assert.match(player,/<audio\b[^>]*\bloop\b/);
+ const rate=wav.readUInt32LE(24),frames=(wav.length-44)/4;
+ assert.equal(rate,44100);assert.equal(wav.readUInt16LE(22),2);assert.equal(wav.readUInt16LE(34),16);
+ assert.equal(frames/rate,96);assert.equal(wav.readUInt32LE(40),frames*4);
+ const sample=(frame,channel)=>wav.readInt16LE(44+frame*4+channel*2)/32768;
+ const noteAt=seconds=>{
+  const first=Math.round((seconds+.04)*rate),n=Math.round(.16*rate),data=new Float64Array(n);
+  for(let i=0;i<n;i++)data[i]=(sample(first+i,0)+sample(first+i,1))*(.5-.5*Math.cos(2*Math.PI*i/(n-1)));
+  let key=0,bestPower=-Infinity;
+  for(let midi=69;midi<=88;midi++){
+   const coefficient=2*Math.cos(2*Math.PI*440*2**((midi-69)/12)/rate);
+   let a=0,b=0;
+   for(const value of data){const next=value+coefficient*a-b;b=a;a=next;}
+   const power=a*a+b*b-coefficient*a*b;
+   if(power>bestPower){key=midi;bestPower=power;}
+  }
+  return key;
+ };
+ for(const [i,midi] of [78,81,88,86,85,83,78,76].entries())assert.equal(noteAt(i*.75),midi);
+ for(const [time,midi] of [[48,81],[49.5,76],[51,74],[57,83],[60,78],[68.25,71],[73.5,83],[86.25,74],[87.75,73],[90,74],[94.5,73],[95.25,76]]){
+  assert.equal(noteAt(time),midi,`arranged melody at ${time} seconds`);
+ }
+ const rms=(first,last)=>{
+  let energy=0;
+  for(let i=first;i<last;i++)energy+=(sample(i,0)**2+sample(i,1)**2)/2;
+  return Math.sqrt(energy/(last-first));
+ };
+ for(const boundary of [48*rate,frames]){
+  const opening=boundary%frames;
+  for(let channel=0;channel<2;channel++)assert.ok(Math.abs(sample(boundary-1,channel)-sample(opening,channel))<.005);
+  const release=rms(boundary-rate/2,boundary),attack=rms(opening,opening+rate/2);
+  assert.ok(release>.016,'the previous phrase still rings into the boundary');
+  assert.ok(attack>.035,'the downbeat keeps its natural attack');
+  assert.ok(attack/release<2.2,'the next downbeat does not jump too far in loudness');
+ }
 });
 
 test('Opening piano keeps eight even pulses with no extra key between the first notes',()=>{

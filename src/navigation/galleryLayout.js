@@ -1,32 +1,68 @@
-// Shared physical plan, metres. Every walkable room is on the second-floor level.
+// The penthouse is the local origin. Elevation is measured from street level.
+export const galleryFloor=100;
+export const galleryStoreyHeight=3.85;
+export const galleryElevation=(galleryFloor-1)*galleryStoreyHeight;
 export const galleryRoom={left:-7,right:7,back:-26,front:10,height:6.4};
+export const galleryRoomGuardInset=.51;
 export const galleryLobby={left:11,right:27,back:-6,front:10,height:6.4};
+export const galleryLobbyGlazing={northStart:19,guardInset:.67};
 export const galleryCorridor={left:7,right:11,back:3.5,front:7.5,height:4.25};
-export const galleryEntrance={x:19,z:9.84,width:3.2,height:3.6,floor:2};
-export const galleryStart={x:17.5,y:0,z:8.5,yaw:-.06,pitch:.16};
+export const galleryFootprint=[
+ [galleryRoom.left,galleryRoom.back],[galleryRoom.right,galleryRoom.back],
+ [galleryRoom.right,galleryCorridor.back],[galleryLobby.left,galleryCorridor.back],
+ [galleryLobby.left,galleryLobby.back],[galleryLobby.right,galleryLobby.back],
+ [galleryLobby.right,galleryLobby.front],[galleryLobby.left,galleryLobby.front],
+ [galleryLobby.left,galleryCorridor.front],[galleryRoom.right,galleryCorridor.front],
+ [galleryRoom.right,galleryRoom.front],[galleryRoom.left,galleryRoom.front],
+];
+export const galleryEntrance={x:19,z:9.84,width:3.2,height:3.6,floor:galleryFloor};
+export const galleryStart={x:18.4,y:0,z:8.46,yaw:-.086,pitch:-.072};
 export const galleryDesk={x:19,z:1.5,width:5.2,depth:3.3,height:.98,rx:2.6,rz:1.65,tablet:[17.85,1.005,2.55],notebook:[20.15,1.005,2.55],books:[19,1.015,1.5],orb:[20.8,1.16,1.3]};
 export const galleryBenches=[{x:0,z:-1},{x:0,z:-9},{x:0,z:-17}];
-export const gallerySlots=[
- {x:-6.55,y:2.80,z:5,rotation:Math.PI/2,width:2.30,height:3.05},
- {x:6.55,y:2.80,z:-1,rotation:-Math.PI/2,width:2.30,height:3.05},
- {x:-6.55,y:2.80,z:-5,rotation:Math.PI/2,width:2.30,height:3.05},
- {x:6.55,y:2.80,z:-11,rotation:-Math.PI/2,width:2.30,height:3.05},
- {x:-6.55,y:2.80,z:-15,rotation:Math.PI/2,width:2.30,height:3.05},
- {x:6.55,y:2.80,z:-21,rotation:-Math.PI/2,width:2.30,height:3.05},
+export const galleryBenchSize={width:3.3,depth:1.1};
+export const galleryWindowBench={x:24,z:-3.5,width:3,depth:1.2};
+const benchBounds=({x,z,width,depth})=>[x-width/2,x+width/2,z-depth/2,z+depth/2];
+export const gallerySlots=[5,-1,-5,-11,-15,-21].map((z,index)=>{
+ const side=index%2===0?-1:1;
+ const x=side*6.58,rotation=-side*Math.PI/2;
+ const tablet={x:x-side*.91,z:z+side*1.64,width:1.39,depth:.82,rotation};
+ const eye={x:x-side*2.99,y:0,z:z+side*.62};
+ tablet.view={...eye,yaw:Math.atan2(eye.x-tablet.x,eye.z-tablet.z),pitch:-.15};
+ return {x,y:3.18,z,rotation,width:3.958,height:6.19,tablet};
+});
+export const galleryGuardWidth=.16;
+export const galleryGuardHeight=1.04;
+const westGuard=galleryRoom.left+galleryRoomGuardInset,northGuard=galleryRoom.back+galleryRoomGuardInset;
+const lobbyEastGuard=galleryLobby.right-galleryLobbyGlazing.guardInset;
+const lobbyNorthGuard=galleryLobby.back+galleryLobbyGlazing.guardInset;
+const lobbyGuardReturn=galleryLobbyGlazing.northStart-.03;
+export const galleryWindowPaths=[
+ [[galleryRoom.left,9.98],[westGuard,9.98],[westGuard,7.03],[galleryRoom.left,7.03]],
+ [[galleryRoom.left,2.97],[westGuard,2.97],[westGuard,-2.97],[galleryRoom.left,-2.97]],
+ [[galleryRoom.left,-7.03],[westGuard,-7.03],[westGuard,-12.97],[galleryRoom.left,-12.97]],
+ [[galleryRoom.left,-17.03],[westGuard,-17.03],[westGuard,northGuard],[galleryRoom.right,northGuard]],
+ [[lobbyGuardReturn,-6.06],[lobbyGuardReturn,lobbyNorthGuard],[lobbyEastGuard,lobbyNorthGuard],[lobbyEastGuard,10.02]],
 ];
+const guardHalfWidth=galleryGuardWidth/2;
 export const gallerySolids=[
  [galleryEntrance.x-2.1,galleryEntrance.x+2.1,9.6,10.1], // closed elevator and stone reveal
  ...gallerySlots.map(s=>s.x>0?[6.45,7,s.z-2.0,s.z+2.0]:[-7,-6.45,s.z-2.0,s.z+2.0]),
- ...galleryBenches.map(b=>[b.x-1.65,b.x+1.65,b.z-.55,b.z+.55]),
+ ...gallerySlots.map(({tablet:t})=>[t.x-t.depth/2,t.x+t.depth/2,t.z-t.width/2,t.z+t.width/2]),
+ ...galleryBenches.map(b=>benchBounds({...b,...galleryBenchSize})),
  [2.2,5.2,-24.7,-22.3], // bronze sculpture plinth
  [-6.4,-5.3,-.9,.3],[-6.4,-5.3,-10.9,-9.7],[-6.4,-5.3,-23.1,-21.9], // gallery olive planters
  [12.65,13.75,-4.1,-2.9],[25.15,26.25,-5.15,-4.05], // lobby planters
- [22.5,25.5,-4.1,-2.9], // lobby window bench
+ benchBounds(galleryWindowBench),
+ // Keep the space between each parapet and the glass out of navigation.
+ [galleryRoom.left,westGuard+guardHalfWidth,galleryRoom.back,galleryRoom.front],
+ [galleryRoom.left,galleryRoom.right,galleryRoom.back,northGuard+guardHalfWidth],
+ [lobbyEastGuard-guardHalfWidth,galleryLobby.right,galleryLobby.back,galleryLobby.front],
+ [lobbyGuardReturn-guardHalfWidth,galleryLobby.right,galleryLobby.back,lobbyNorthGuard+guardHalfWidth],
 ];
 export const galleryDestinations={
  gallery:{x:17.85,y:0,z:4.15,yaw:0,pitch:-.50},
  library:{x:20.15,y:0,z:4.15,yaw:0,pitch:-.55},
- atelier:{x:-4.60,y:0,z:5,yaw:Math.PI/2,pitch:.40},
+ atelier:gallerySlots[0].tablet.view,
  terrace:galleryStart,
 };
 export const galleryEnding={x:0,y:0,z:-22,yaw:0,pitch:0};

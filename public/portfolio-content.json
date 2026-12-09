@@ -70,6 +70,23 @@
           "href": "https://r00neyj.github.io/Sweatie_Brand_Web/"
         }
       ],
+      "tablet": {
+        "description": "SWEATIE는 런닝을 통해 함께 성장하고 즐거움을 나누는 반응형 런닝 커뮤니티 플랫폼입니다.",
+        "metadata": [
+          {
+            "label": "Period",
+            "value": "2025. 06 - 2025. 09"
+          },
+          {
+            "label": "Unit",
+            "value": "Team · 2 members"
+          },
+          {
+            "label": "Tools",
+            "value": "Figma / Ps / Ai / Pr / Blender / HTML / CSS / JS"
+          }
+        ]
+      },
       "logo": "images/SWEATIE_logo.png",
       "representativeImage": "images/SWEATIE_Project-list_Mockup.png",
       "originalHtml": "<section class=\"sec-project-item sec-project-item-1 section vertical-section\" id=\"project-item-1\">\n<div class=\"section-container item-body\">\n<div class=\"top-box\">\n<span class=\"box-item-1\">Web Branding</span>\n<span class=\"box-item-2\">웹 브랜딩 프로젝트</span>\n</div>\n<div class=\"bottom-box\">\n<div class=\"left-box\">\n<div class=\"top-box\">\n<span class=\"project-intro-label\">PROJECT INTRO</span>\n<div class=\"slogun-box\">\n<i>런닝과 함께 성장하는 즐거움</i>\n</div>\n<div class=\"name-box\">\n<span class=\"name-wrapper\"><img alt=\"SWEATIE_logo\" src=\"images/SWEATIE_logo.png\"/></span>\n</div>\n<p class=\"project-intro-description\">\n                                SWEATIE는 런닝을 통해 함께 성장하고 즐거움을\n                                나누는<br/>\n                                반응형 런닝 커뮤니티 플랫폼입니다.\n                              </p>\n</div>\n<div class=\"project-meta-wrapper\">\n<div class=\"center-box\">\n<div class=\"btn-box\">\n<a class=\"process-btn\" href=\"https://r00neyj.github.io/sweatie_process_page/\" rel=\"noopener noreferrer\" target=\"_blank\"><span>Process</span>\n<div class=\"arrow-wrapper\">\n<img alt=\"Vector-arrow\" src=\"images/Vector-arrow.png\"/>\n</div>\n</a>\n<a class=\"proto-btn\" href=\"https://r00neyj.github.io/Sweatie_Brand_Web/\" rel=\"noopener noreferrer\" target=\"_blank\"><span>Web</span>\n<div class=\"arrow-wrapper\">\n<img alt=\"Vector-arrow\" src=\"images/Vector-arrow.png\"/>\n</div>\n</a>\n</div>\n</div>\n<div class=\"bottom-box\">\n<div class=\"sub-wrap\">\n<div class=\"team-box\">\n<span class=\"tag\">Participants</span>\n<span class=\"roll\">Team • 2 member</span>\n</div>\n<div class=\"contribution-wrapper\">\n<span class=\"tag\">Contribution</span>\n<span class=\"roll\">50%</span>\n</div>\n<div class=\"tools-wrapper\">\n<span class=\"tag\">Tools</span>\n<span class=\"roll\">Figma  /  Ps  /  Ai\n                                       /  Pr  /  Blender\n                                       /  HTML  /  CSS\n                                       /  JS</span>\n</div>\n</div>\n</div>\n</div>\n</div>\n<div class=\"right-box\">\n<div class=\"img-box\">\n<img alt=\"SWEATIE_Project-list_Mockup\" src=\"images/SWEATIE_Project-list_Mockup.png\"/>\n</div>\n</div>\n</div>\n</div>\n</section>",
@@ -107,6 +124,24 @@
           "href": "https://lee-geon-gyu.github.io/DIVE_Web_React_Ts/"
         }
       ],
+      "tablet": {
+        "description": "DIVE는 정보를 더 깊이 탐색하고 한눈에 확인하는 반응형 퍼블리싱 & 디자인 가이드 웹 플랫폼입니다.",
+        "metadata": [
+          {
+            "label": "Period",
+            "value": "2026. 06 - 2026. 08"
+          },
+          {
+            "label": "Unit",
+            "value": "Personal"
+          },
+          {
+            "label": "Tools",
+            "value": "Figma / Ps / React (TypeScript) / Codex"
+          }
+        ],
+        "hideProcess": true
+      },
       "logo": "images/DIVE-logo.png",
       "representativeImage": "images/DIVE_Project-list_Mockup.png",
       "originalHtml": "<section class=\"sec-project-item sec-project-item-2 section vertical-section\" id=\"project-item-2\">\n<div class=\"section-container item-body\">\n<div class=\"top-box\">\n<span class=\"box-item-1\">Web Guidance</span>\n<span class=\"box-item-2\">웹 가이드 프로젝트</span>\n</div>\n<div class=\"bottom-box\">\n<div class=\"left-box\">\n<div class=\"top-box\">\n<span class=\"project-intro-label\">PROJECT INTRO</span>\n<div class=\"slogun-box\">\n<i>더 많은 경험 속으로, 더 깊이 탐색하다</i>\n</div>\n<div class=\"name-box\">\n<span class=\"name-wrapper\"><img alt=\"DIVE-logo\" src=\"images/DIVE-logo.png\"/></span>\n</div>\n<p class=\"project-intro-description\">\n                                DIVE는 정보를 더 깊이 탐색하고 한눈에\n                                확인하는<br/>\n                                반응형 퍼블리싱 &amp; 디자인 가이드 웹 플랫폼입니다.\n                              </p>\n</div>\n<div class=\"project-meta-wrapper\">\n<div class=\"center-box\">\n<div class=\"btn-box\">\n<a class=\"process-btn\" href=\"https://lee-geon-gyu.github.io/DIVE_Web_Process/\" rel=\"noopener noreferrer\" target=\"_blank\"><span>Process</span>\n<div class=\"arrow-wrapper\">\n<img alt=\"Vector-arrow\" src=\"images/Vector-arrow.png\"/>\n</div>\n</a>\n<a class=\"proto-btn\" href=\"https://lee-geon-gyu.github.io/DIVE_Web_React_Ts/\" rel=\"noopener noreferrer\" target=\"_blank\"><span>Web</span>\n<div class=\"arrow-wrapper\">\n<img alt=\"Vector-arrow\" src=\"images/Vector-arrow.png\"/>\n</div>\n</a>\n</div>\n</div>\n<div class=\"bottom-box\">\n<div class=\"sub-wrap\">\n<div class=\"team-box\">\n<span class=\"tag\">Participants</span>\n<span class=\"roll\">Personal</span>\n</div>\n<div class=\"contribution-wrapper\">\n<span class=\"tag\">Contribution</span>\n<span class=\"roll\">100%</span>\n</div>\n<div class=\"tools-wrapper\">\n<span class=\"tag\">Tools</span>\n<span class=\"roll\">Figma   / Ps  / \n                                      React(Type-Script)  / \n                                      Codex</span>\n</div>\n</div>\n</div>\n</div>\n</div>\n<div class=\"right-box\">\n<div class=\"img-box\">\n<img alt=\"DIVE_Project-list_Mockup\" src=\"images/DIVE_Project-list_Mockup.png\"/>\n</div>\n</div>\n</div>\n</div>\n</section>",
@@ -144,6 +179,23 @@
           "href": "https://www.figma.com/proto/f88bQ5bLXsdoVSUGy9bcFn/-Prototype--EAT-GO?node-id=1-1827&t=piW8miacosWSK1rs-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A1754&show-proto-sidebar=1"
         }
       ],
+      "tablet": {
+        "description": "EATGO는 자동화 식단 기록 시스템을 기반으로 식단관리에 도움을 주는 다이어트 보조 모바일 애플리케이션입니다.",
+        "metadata": [
+          {
+            "label": "Period",
+            "value": "2025. 09 - 2025. 11"
+          },
+          {
+            "label": "Unit",
+            "value": "Team · 3 members"
+          },
+          {
+            "label": "Tools",
+            "value": "Figma / Ps / Ai / HTML / CSS / JS"
+          }
+        ]
+      },
       "logo": "images/EATGO_logo.png",
       "representativeImage": "images/Eg_Project-list_Mockup.png",
       "originalHtml": "<section class=\"sec-project-item sec-project-item-3 section vertical-section\" id=\"project-item-3\">\n<div class=\"section-container item-body\">\n<div class=\"top-box\">\n<span class=\"box-item-1\">App Branding</span>\n<span class=\"box-item-2\">앱 브랜딩 프로젝트</span>\n</div>\n<div class=\"bottom-box\">\n<div class=\"left-box\">\n<div class=\"top-box\">\n<span class=\"project-intro-label\">PROJECT INTRO</span>\n<div class=\"slogun-box\">\n<i>즐거운 다이어트를 향한 여정</i>\n</div>\n<div class=\"name-box\">\n<span class=\"name-wrapper\"><img alt=\"EATGO_logo\" src=\"images/EATGO_logo.png\"/></span>\n</div>\n<p class=\"project-intro-description\">\n                                EATGO는 자동화 식단 기록 시스템을 기반으로\n                                하는<br/>\n                                다이어트 보조 모바일 애플리케이션입니다.\n                              </p>\n</div>\n<div class=\"project-meta-wrapper\">\n<div class=\"center-box\">\n<div class=\"btn-box\">\n<a class=\"process-btn\" href=\"https://r00neyj.github.io/Eatgo_Process/\" rel=\"noopener noreferrer\" target=\"_blank\"><span>Process</span>\n<div class=\"arrow-wrapper\">\n<img alt=\"Vector-arrow\" src=\"images/Vector-arrow.png\"/>\n</div>\n</a>\n<a class=\"proto-btn\" href=\"https://www.figma.com/proto/f88bQ5bLXsdoVSUGy9bcFn/-Prototype--EAT-GO?node-id=1-1827&amp;t=piW8miacosWSK1rs-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=0%3A1&amp;starting-point-node-id=1%3A1754&amp;show-proto-sidebar=1\" rel=\"noopener noreferrer\" target=\"_blank\"><span>Proto_Type</span>\n<div class=\"arrow-wrapper\">\n<img alt=\"Vector-arrow\" src=\"images/Vector-arrow.png\"/>\n</div>\n</a>\n</div>\n</div>\n<div class=\"bottom-box\">\n<div class=\"sub-wrap\">\n<div class=\"team-box\">\n<span class=\"tag\">Participants</span>\n<span class=\"roll\">Team • 3 member</span>\n</div>\n<div class=\"contribution-wrapper\">\n<span class=\"tag\">Contribution</span>\n<span class=\"roll\">33%</span>\n</div>\n<div class=\"tools-wrapper\">\n<span class=\"tag\">Tools</span>\n<span class=\"roll\">Figma  /  Ps  /  Ai\n                                       /  HTML  /  CSS\n                                       /  JS</span>\n</div>\n</div>\n</div>\n</div>\n</div>\n<div class=\"right-box\">\n<div class=\"img-box\">\n<img alt=\"Eg_Project-list_Mockup\" src=\"images/Eg_Project-list_Mockup.png\"/>\n</div>\n</div>\n</div>\n</div>\n</section>",
@@ -181,6 +233,24 @@
           "href": "https://lee-geon-gyu.github.io/JW_Redesign/"
         }
       ],
+      "tablet": {
+        "description": "JW중외제약의 기업 정보를 명확하게 전달하고 접근성을 개선한 반응형 웹사이트 리디자인 프로젝트입니다.",
+        "metadata": [
+          {
+            "label": "Period",
+            "value": "2026. 08 - 2026. 10"
+          },
+          {
+            "label": "Unit",
+            "value": "Personal"
+          },
+          {
+            "label": "Tools",
+            "value": "Figma / Ps / HTML / CSS / JS"
+          }
+        ],
+        "hideProcess": true
+      },
       "logo": "images/JW-logo.png",
       "representativeImage": "images/Jw_Project-list_Mockup.png",
       "originalHtml": "<section class=\"sec-project-item sec-project-item-4 section vertical-section\" id=\"project-item-4\">\n<div class=\"section-container item-body\">\n<div class=\"top-box\">\n<span class=\"box-item-1\">Web UI/UX Redesign 01</span>\n<span class=\"box-item-2\">웹 리디자인 프로젝트</span>\n</div>\n<div class=\"bottom-box\">\n<div class=\"left-box\">\n<div class=\"top-box\">\n<span class=\"project-intro-label\">PROJECT INTRO</span>\n<div class=\"slogun-box\">\n<i>인류의 건강과 미래를 지켜가는</i>\n</div>\n<div class=\"name-box\">\n<span class=\"name-wrapper\"><img alt=\"JW_logo\" src=\"images/JW-logo.png\"/></span>\n</div>\n<p class=\"project-intro-description\">\n                                JW중외제약의 기업 정보를 명확하게 전달하고\n                                접근성을<br/>\n                                개선한 반응형 웹사이트 리디자인 프로젝트입니다.\n                              </p>\n</div>\n<div class=\"project-meta-wrapper\">\n<div class=\"center-box\">\n<div class=\"btn-box\">\n<a class=\"process-btn\" href=\"https://lee-geon-gyu.github.io/JW_Redesign_Process/\" rel=\"noopener noreferrer\" target=\"_blank\"><span>Process</span>\n<div class=\"arrow-wrapper\">\n<img alt=\"Vector-arrow\" src=\"images/Vector-arrow.png\"/>\n</div>\n</a>\n<a class=\"web-btn\" href=\"https://lee-geon-gyu.github.io/JW_Redesign/\" rel=\"noopener noreferrer\" target=\"_blank\"><span>Web</span>\n<div class=\"arrow-wrapper\">\n<img alt=\"Vector-arrow\" src=\"images/Vector-arrow.png\"/>\n</div>\n</a>\n</div>\n</div>\n<div class=\"bottom-box\">\n<div class=\"sub-wrap\">\n<div class=\"team-box\">\n<span class=\"tag\">Participants</span>\n<span class=\"roll\">Personal</span>\n</div>\n<div class=\"contribution-wrapper\">\n<span class=\"tag\">Contribution</span>\n<span class=\"roll\">100%</span>\n</div>\n<div class=\"tools-wrapper\">\n<span class=\"tag\">Tools</span>\n<span class=\"roll\">Figma  /  Ps  /  HTML\n                                       /  CSS  /  JS</span>\n</div>\n</div>\n</div>\n</div>\n</div>\n<div class=\"right-box\">\n<div class=\"img-box\">\n<img alt=\"Jw_Project-list_Mockup\" src=\"images/Jw_Project-list_Mockup.png\"/>\n</div>\n</div>\n</div>\n</div>\n</section>",
@@ -218,6 +288,24 @@
           "href": "https://lee-geon-gyu.github.io/OY_Redesign/"
         }
       ],
+      "tablet": {
+        "description": "CJ올리브영의 브랜드 감성과 제품 경험을 재해석한 반응형 웹사이트 리디자인 프로젝트입니다.",
+        "metadata": [
+          {
+            "label": "Period",
+            "value": "2025. 11 - 2026. 01"
+          },
+          {
+            "label": "Unit",
+            "value": "Personal"
+          },
+          {
+            "label": "Tools",
+            "value": "Figma / Ps / HTML / CSS / JS"
+          }
+        ],
+        "hideProcess": true
+      },
       "logo": "images/OY_logo.png",
       "representativeImage": "images/Oy_Project-list_Mockup.png",
       "originalHtml": "<section class=\"sec-project-item sec-project-item-5 section vertical-section\" id=\"project-item-5\">\n<div class=\"section-container item-body\">\n<div class=\"top-box\">\n<span class=\"box-item-1\">Web UI/UX Redesign 02</span>\n<span class=\"box-item-2\">웹 리디자인 프로젝트</span>\n</div>\n<div class=\"bottom-box\">\n<div class=\"left-box\">\n<div class=\"top-box\">\n<span class=\"project-intro-label\">PROJECT INTRO</span>\n<div class=\"slogun-box\">\n<i>매일 마주하는 일상을 더 아름답게</i>\n</div>\n<div class=\"name-box\">\n<span class=\"name-wrapper\"><img alt=\"OY_logo\" src=\"images/OY_logo.png\"/></span>\n</div>\n<p class=\"project-intro-description\">\n                                CJ올리브영의 브랜드 감성과 제품 경험을\n                                재해석한<br/>\n                                웹사이트 리디자인 프로젝트입니다.\n                              </p>\n</div>\n<div class=\"project-meta-wrapper\">\n<div class=\"center-box\">\n<div class=\"btn-box\">\n<a class=\"process-btn\" href=\"https://lee-geon-gyu.github.io/OY_Redesign_Process/\" rel=\"noopener noreferrer\" target=\"_blank\"><span>Process</span>\n<div class=\"arrow-wrapper\">\n<img alt=\"Vector-arrow\" src=\"images/Vector-arrow.png\"/>\n</div>\n</a>\n<a class=\"web-btn\" href=\"https://lee-geon-gyu.github.io/OY_Redesign/\" rel=\"noopener noreferrer\" target=\"_blank\"><span>Web</span>\n<div class=\"arrow-wrapper\">\n<img alt=\"Vector-arrow\" src=\"images/Vector-arrow.png\"/>\n</div>\n</a>\n</div>\n</div>\n<div class=\"bottom-box\">\n<div class=\"sub-wrap\">\n<div class=\"team-box\">\n<span class=\"tag\">Participants</span>\n<span class=\"roll\">Personal</span>\n</div>\n<div class=\"contribution-wrapper\">\n<span class=\"tag\">Contribution</span>\n<span class=\"roll\">100%</span>\n</div>\n<div class=\"tools-wrapper\">\n<span class=\"tag\">Tools</span>\n<span class=\"roll\">Figma  /  Ps  /  HTML\n                                       /  CSS  /  JS</span>\n</div>\n</div>\n</div>\n</div>\n</div>\n<div class=\"right-box\">\n<div class=\"img-box\">\n<img alt=\"Oy_Project-list_Mockup\" src=\"images/Oy_Project-list_Mockup.png\"/>\n</div>\n</div>\n</div>\n</div>\n</section>",
@@ -251,6 +339,23 @@
           "href": "https://lee-geon-gyu.github.io/OC_Clone_Coding/"
         }
       ],
+      "tablet": {
+        "description": "E1오렌지카드 웹사이트의 레이아웃과 인터랙션을 분석하고 구현한 클론 코딩 프로젝트입니다.",
+        "metadata": [
+          {
+            "label": "Period",
+            "value": "2025. 05 - 2025. 06"
+          },
+          {
+            "label": "Unit",
+            "value": "Personal"
+          },
+          {
+            "label": "Tools",
+            "value": "HTML / CSS / JS"
+          }
+        ]
+      },
       "logo": "images/OC_logo.png",
       "representativeImage": "images/OC_Project-list_Mockup.png",
       "originalHtml": "<section class=\"sec-project-item sec-project-item-6 section vertical-section\" id=\"project-item-6\">\n<div class=\"section-container item-body\">\n<div class=\"top-box\">\n<span class=\"box-item-1\">Clone Coding</span>\n<span class=\"box-item-2\">코딩 모작 프로젝트</span>\n</div>\n<div class=\"bottom-box\">\n<div class=\"left-box\">\n<div class=\"top-box\">\n<span class=\"project-intro-label\">PROJECT INTRO</span>\n<div class=\"slogun-box\">\n<i>오직 고객을 위한 특권</i>\n</div>\n<div class=\"name-box\">\n<span class=\"name-wrapper\"><img alt=\"OC_logo\" src=\"images/OC_logo.png\"/></span>\n</div>\n<p class=\"project-intro-description\">\n                                E1오렌지카드 웹사이트의 레이아웃과 인터랙션을<br/>\n                                분석하고 구현한 클론 코딩 프로젝트입니다.\n                              </p>\n</div>\n<div class=\"project-meta-wrapper\">\n<div class=\"center-box\">\n<div class=\"btn-box\">\n<a class=\"web-btn\" href=\"https://lee-geon-gyu.github.io/OC_Clone_Coding/\" rel=\"noopener noreferrer\" target=\"_blank\"><span>Web</span>\n<div class=\"arrow-wrapper\">\n<img alt=\"Vector-arrow\" src=\"images/Vector-arrow.png\"/>\n</div>\n</a>\n</div>\n</div>\n<div class=\"bottom-box\">\n<div class=\"sub-wrap\">\n<div class=\"team-box\">\n<span class=\"tag\">Participants</span>\n<span class=\"roll\">Personal</span>\n</div>\n<div class=\"contribution-wrapper\">\n<span class=\"tag\">Contribution</span>\n<span class=\"roll\">100%</span>\n</div>\n<div class=\"tools-wrapper\">\n<span class=\"tag\">Tools</span>\n<span class=\"roll\">HTML  /  CSS  / \n                                      JS</span>\n</div>\n</div>\n</div>\n</div>\n</div>\n<div class=\"right-box\">\n<div class=\"img-box\">\n<img alt=\"OC_Project-list_Mockup\" src=\"images/OC_Project-list_Mockup.png\"/>\n</div>\n</div>\n</div>\n</div>\n</section>",

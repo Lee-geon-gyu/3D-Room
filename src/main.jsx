@@ -8,8 +8,8 @@ import "./ui/loading-screen.css";
 import "./ui/ending-sequence.css";
 import "./ui/world-cursor.css";
 import "./ui/detail-view.css";
-import "./ui/artwork-view.css";
 import "./ui/mobile-readers.css";
+import "./ui/artwork-view.css";
 
 const stopFavicon=installFavicon(document,matchMedia('(prefers-color-scheme: dark)'),import.meta.env.BASE_URL);
 if(import.meta.hot)import.meta.hot.dispose(stopFavicon);
