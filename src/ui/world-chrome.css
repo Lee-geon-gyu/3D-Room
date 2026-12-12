@@ -80,7 +80,7 @@
 @keyframes quest-scan{0%{background-position:-100% 0;opacity:0}15%,80%{opacity:1}100%{background-position:200% 0;opacity:0}}
 @keyframes quest-mark-pop{from{transform:scale(.85)}to{transform:scale(1)}}
 .controls-dialog,.music-credits{background:#111111f5;backdrop-filter:none}
-.controls-dialog::backdrop,.music-credits::backdrop{background:#060c123d}
+.controls-dialog::backdrop,.music-credits::backdrop{background:#00000059}
 .controls-dialog{font-family:var(--ui-copy);color:#fff;border-color:#ffffff50;box-shadow:0 12px 40px #0004;scrollbar-color:#ffffff70 transparent}
 .controls-heading p{color:#ffffff99;font-family:var(--ui-font)}.controls-heading h2{color:#fff;font:400 20px/28px var(--ui-font);letter-spacing:.04em}
 .controls-heading,.controls-tip{border-color:#ffffff24}.controls-tip,.controls-description strong{color:#fff}.controls-description span,.controls-or{color:#ffffffb3}
@@ -110,7 +110,7 @@ button:focus-visible,a:focus-visible,canvas:focus-visible{outline-color:#fff;out
  .touch-actions{display:flex;flex-direction:row;right:calc(16px + env(safe-area-inset-right));left:auto;bottom:calc(112px + env(safe-area-inset-bottom));width:auto;gap:12px}.touch-actions button{width:38px;height:38px;min-height:0;padding:0;border-radius:50%}.touch-actions button:last-child{grid-column:auto}
  .scene-actions{bottom:calc(196px + env(safe-area-inset-bottom));gap:28px}.interaction-prompt{width:44px;height:44px}
  .water-instructions{left:18px;right:18px;bottom:calc(232px + env(safe-area-inset-bottom));width:auto;max-width:none;transform:none;padding:12px 14px 22px;font-size:12px}.water-instructions strong{font-size:12px}.water-instructions button{width:40px;height:40px;font-size:12px;padding:0}
- .controls-dialog{inset:90px auto auto 18px;width:354px;max-width:calc(100vw - 36px);max-height:calc(100dvh - 108px)}.detail-dialog--book .detail-sheet{background:linear-gradient(90deg,#ddd,#fff 15px,#fff)}
+ .detail-dialog--book .detail-sheet{background:linear-gradient(90deg,#ddd,#fff 15px,#fff)}
 }
 @media(width <= 768px) and (max-height:560px){
  .world-controls{bottom:calc(30px + env(safe-area-inset-bottom))}.restart-actions{gap:20px}
@@ -158,7 +158,6 @@ button:focus-visible,a:focus-visible,canvas:focus-visible{outline-color:#fff;out
 .portfolio-world .world-tools .shortcuts-list button{display:flex;align-items:center;gap:14px;min-height:44px;padding:8px 12px;border:0;border-radius:9px;background:transparent;color:#fff;font-size:14px;text-align:left}
 .world-tools .shortcuts-list button:hover,.world-tools .shortcuts-list button[aria-pressed=true]{background:#ffffff20}.world-tools .shortcuts-list svg{flex-shrink:0}
 .is-presenting .world-tools{opacity:0;pointer-events:none}
-@media(width > 768px){.world-tools .controls-dialog{inset:auto 34px 120px auto;max-height:calc(100dvh - 144px)}}
 @media(width <= 768px){
  .world-tools{top:calc(18px + env(safe-area-inset-top));left:calc(22px + env(safe-area-inset-left));right:auto;bottom:auto;flex-direction:column;gap:30px}
  .portfolio-world .world-tools .controls-toggle,.portfolio-world .world-tools .shortcuts-toggle{width:40px;height:40px}

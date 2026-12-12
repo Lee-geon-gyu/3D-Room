@@ -1,27 +1,71 @@
 .arrival-loading{position:absolute;inset:0;z-index:20;overflow:hidden;isolation:isolate;display:grid;place-items:center;background:#30251e;color:#fff}
 .gallery-world .arrival-doorway img{object-position:50% 50%;transform-origin:50% 50%}
-.gallery-world .arrival-shade{background:linear-gradient(#110f1610,#13101d16 50%,#100e1840)}
+.gallery-world .arrival-shade{
+  background:#000;
+  opacity:calc(.5 - var(--load-progress)*.005);
+  transition:opacity .4s ease;
+}
 .arrival-doorway{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;transition:transform 1s cubic-bezier(.35,.1,.5,1);transform:scale(1)}
 .arrival-doorway img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 48%;transform-origin:50% 48%;animation:arrival-walk-in 8s cubic-bezier(.18,.3,.4,1) both;will-change:transform}
 @media(max-aspect-ratio:4/5){.gallery-world .arrival-doorway img{object-position:73% 50%;transform-origin:73% 50%}}
 .arrival-loading.is-revealing .arrival-doorway{transform:scale(1.025)}
 .arrival-shade{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(#110b0733,#110b0718 48%,#110b0740)}
-.arrival-loading .arrival-identity{width:clamp(240px,26vw,420px);max-width:76vw}
-.arrival-progress-line{display:flex;align-items:center;gap:12px;width:100%;margin-top:6px}
-.arrival-progress-track{display:block;position:relative;flex:1;height:1px;background:#ffffff45;overflow:hidden}
-.arrival-progress-track>span{display:block;position:absolute;inset:0;background:#fff;transform-origin:left;transition:transform .4s ease}
-.arrival-progress-line .arrival-percent{margin:0;font-size:14px;letter-spacing:.5px;gap:1px;min-width:40px;justify-content:flex-end}
 .arrival-loading:is(.has-error,.is-obscured) .arrival-doorway img{animation-play-state:paused}
 @keyframes arrival-walk-in{from{transform:scale(1)}to{transform:scale(1.10)}}
-@media(width<=768px){.arrival-loading .arrival-identity{width:min(300px,76vw)}}
-@media(height<=420px){.arrival-loading .arrival-identity{width:min(220px,36vw)}}
 
 .arrival-landscape{position:absolute;inset:0;z-index:-1;background:#b7c7bc;pointer-events:none}
 .arrival-landscape-photo{position:absolute;inset:0;background:#b7c7bc url('/assets/loading/cloud-journey-balanced.webp') center/cover no-repeat;overflow:hidden}
 .arrival-landscape-canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .7s ease}
 .arrival-landscape-canvas[data-ready=true]{opacity:1}
-.arrival-identity{width:clamp(280px,34vw,550px);max-width:78vw;text-align:center;transform:translateY(-4px);}
-.lee-progress{position:relative;width:100%;aspect-ratio:1.72;}
+.arrival-identity{width:clamp(280px,31vw,500px);max-width:min(88vw,calc(100dvh - 40px));text-align:center;transform:translateY(-4px);}
+@media(width<=768px){.arrival-identity{width:min(344px,88vw)}}
+@media(height<=420px){.arrival-identity{width:min(230px,60vw)}}
+
+@property --arrival-ring-progress {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+.lee-progress{
+  --arrival-ring-stroke:5px;
+  --arrival-ring-arc:.93;
+  --arrival-ring-start:calc((1 - var(--arrival-ring-arc))*.5turn);
+  --arrival-ring-radius:calc(50% - var(--arrival-ring-stroke)/2);
+  --arrival-ring-cap-offset:calc(var(--arrival-ring-radius)*sin(var(--arrival-ring-start)));
+  --arrival-ring-cap-y:calc(50% - var(--arrival-ring-radius)*cos(var(--arrival-ring-start)));
+  position:relative;display:grid;place-items:center;width:100%;aspect-ratio:1;
+}
+.has-error .lee-progress{aspect-ratio:auto;}
+.arrival-progress-ring{
+  --arrival-ring-progress:calc(var(--load-progress)*1%);
+  --arrival-ring-track:#ffffff45;
+  --arrival-ring-start-color:color-mix(in srgb,#fff min(100%,var(--arrival-ring-progress)*100),var(--arrival-ring-track));
+  --arrival-ring-end-color:color-mix(in srgb,#fff max(0%,(var(--arrival-ring-progress) - 99%)*100),var(--arrival-ring-track));
+  --arrival-ring-cap-mask:#000 calc(var(--arrival-ring-stroke)/2 - .5px),transparent calc(var(--arrival-ring-stroke)/2 + .5px);
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  background:conic-gradient(from var(--arrival-ring-start),
+    #fff calc(var(--arrival-ring-progress)*var(--arrival-ring-arc)),
+    var(--arrival-ring-track) 0 calc(var(--arrival-ring-arc)*1turn),
+    var(--arrival-ring-end-color) 0 calc((1 + var(--arrival-ring-arc))*.5turn),
+    var(--arrival-ring-start-color) 0);
+  /* Add the two circular end caps to the masked arc. */
+  mask-image:
+    radial-gradient(circle at calc(50% + var(--arrival-ring-cap-offset)) var(--arrival-ring-cap-y),var(--arrival-ring-cap-mask)),
+    radial-gradient(circle at calc(50% - var(--arrival-ring-cap-offset)) var(--arrival-ring-cap-y),var(--arrival-ring-cap-mask)),
+    radial-gradient(farthest-side,transparent calc(100% - var(--arrival-ring-stroke) - .5px),#000 calc(100% - var(--arrival-ring-stroke) + .5px)),
+    conic-gradient(from var(--arrival-ring-start),#000 calc(var(--arrival-ring-arc)*1turn),transparent 0);
+  mask-composite:add,add,intersect;
+  transition:--arrival-ring-progress .4s ease;
+}
+.arrival-percent{
+  position:absolute;inset-inline:0;transform:translateY(-50%);
+  top:var(--arrival-ring-cap-y);
+  font:500 clamp(14px,1.5vw,19px)/1.2 var(--ui-font);
+  font-variant-numeric:tabular-nums;letter-spacing:.04em;text-shadow:0 1px 8px #000a;
+}
+.lee-mark{display:block;position:relative;width:84%;aspect-ratio:1.72;}
 .lee-outline,.lee-liquid-mask{
   position:absolute;inset:0;display:block;
   -webkit-mask:url('/assets/loading/lee-mark.webp') center/contain no-repeat;
@@ -42,10 +86,6 @@
   animation:lee-wave 2.8s linear infinite;will-change:transform;
 }
 .lee-wave--back{top:-40px;opacity:.28;animation-duration:4.6s;animation-direction:reverse;}
-.arrival-percent{display:flex;align-items:baseline;justify-content:center;gap:2px;margin:7px 0 0;
-  font:300 clamp(22px,1.75vw,28px)/1.2 Urbanist,'Malgun Gothic',sans-serif;letter-spacing:1px;
-  font-variant-numeric:tabular-nums;text-shadow:0 1px 8px #0005;}
-.arrival-percent span:last-child{font-size:inherit;}
 .arrival-error button{position:relative;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid #ffffff70;background:#111111b8;color:#fff;border-radius:50%;padding:0;font:12px Georgia,'Batang',serif;}
 .arrival-error button:hover{background:#fff;color:#111;}
 .arrival-error{margin:18px auto 0;max-width:370px;font:12px/1.7 'Malgun Gothic',sans-serif;}
@@ -56,8 +96,6 @@
 @keyframes lee-slosh{0%,100%{transform:translateY(6px) rotate(-1deg);}50%{transform:translateY(-6px) rotate(1deg);}}
 @keyframes lee-wave{from{transform:translateX(0)}to{transform:translateX(-50%);}}
 @keyframes arrival-reveal{to{opacity:0;visibility:hidden;}}
-@media(max-width:600px){.arrival-identity{width:min(330px,78vw);}.arrival-percent{font-size:20px;margin-top:13px;}}
-@media(max-height:420px){.arrival-identity{width:min(300px,46vw);}.arrival-percent{margin-top:0;font-size:18px;}}
 
 /* Compositor cloud banks are already moving while the worker starts up. */
 .arrival-landscape{overflow:hidden}

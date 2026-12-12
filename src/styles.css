@@ -154,7 +154,7 @@ button:focus-visible,a:focus-visible,canvas:focus-visible{outline-color:#fff;box
 .controls-menu{position:absolute;top:20px;left:20px;z-index:4}
 .controls-toggle{height:36px;display:flex;align-items:center;gap:8px;padding:0 12px;border:1px solid #e8d9a350;border-radius:8px;background:linear-gradient(135deg,#ffffff12,transparent),#11171bc7;backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 #ffffff15,0 5px 18px #0002;color:#f3f0e5;font-size:12px;font-weight:600}
 .controls-toggle:hover{background-color:#252b30e8;border-color:#e9d9aa}
-.controls-dialog{position:fixed;inset:68px auto auto 20px;margin:0;padding:18px;width:354px;max-width:calc(100vw - 40px);max-height:calc(100dvh - 88px);overflow-y:auto;border:1px solid #e8d9a366;border-radius:10px;color:#f4f2e9;background:linear-gradient(140deg,#ffffff0d,transparent 55%),#141b20f2;backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 #ffffff15,0 16px 50px #0005;animation:controls-arrive .18s ease-out;scrollbar-width:thin;scrollbar-color:#e8d9a366 transparent}
+.controls-dialog{position:fixed;inset:0;margin:auto;padding:18px;width:min(354px,calc(100vw - 36px));max-height:calc(100dvh - 40px);overflow-y:auto;overscroll-behavior:contain;border:1px solid #e8d9a366;border-radius:10px;color:#f4f2e9;background:linear-gradient(140deg,#ffffff0d,transparent 55%),#141b20f2;backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 #ffffff15,0 16px 50px #0005;animation:controls-arrive .18s ease-out;scrollbar-width:thin;scrollbar-color:#e8d9a366 transparent}
 .controls-heading{display:flex;align-items:flex-start;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid #e8d9a340}
 .controls-heading p{margin:0 0 4px;color:#d9c58c;font-size:12px;line-height:16px;letter-spacing:2px}
 .controls-heading h2{margin:0;font-size:19px;font-weight:600;line-height:26px;letter-spacing:-.3px}
@@ -184,7 +184,7 @@ button:focus-visible,a:focus-visible,canvas:focus-visible{outline-color:#fff;box
 @keyframes controls-arrive{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
 @media(width <= 768px){
  .controls-menu{top:12px;left:12px}.controls-toggle{width:36px;padding:0;justify-content:center}.controls-toggle>span{display:none}
- .controls-dialog{top:60px;left:12px;width:330px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 72px);padding:15px}
+ .controls-dialog{padding:15px}
  .controls-bindings li{grid-template-columns:92px minmax(0,1fr);column-gap:12px}.controls-description strong{font-size:12px}
  .touch-navigation,.touch-actions{bottom:104px}.scene-actions{bottom:198px}.water-instructions{bottom:198px}
 }
